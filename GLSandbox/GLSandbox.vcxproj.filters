@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Resource Files\Shaders">
+      <UniqueIdentifier>{4e4b451c-9cb8-4d4e-8ad9-b67c36b47973}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\framework">
+      <UniqueIdentifier>{26eb5dab-4354-4bbd-bd75-750e52e7edad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\framework">
+      <UniqueIdentifier>{7cf3f3dc-e6b6-41ca-b485-768c5965ebd0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\rendering">
+      <UniqueIdentifier>{34542bcf-de1f-4f2a-85de-88de0df8cbb5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\rendering">
+      <UniqueIdentifier>{3027420b-42aa-49e4-af58-cba4aa0480f7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\sceneObjects">
+      <UniqueIdentifier>{661411f8-892a-41dd-90be-ea3b420aee1b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\sceneObjects">
+      <UniqueIdentifier>{7760cb18-18a1-49bd-a4cd-e3af4546557f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\utility">
+      <UniqueIdentifier>{0e7ee471-7dce-41f7-8b68-e8a27b16e3b4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\utility">
+      <UniqueIdentifier>{f419c0a6-f97a-462e-836a-eefc695bfdb9}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\framework\Application.cpp">
+      <Filter>Source Files\framework</Filter>
+    </ClCompile>
+    <ClCompile Include="src\framework\Window.cpp">
+      <Filter>Source Files\framework</Filter>
+    </ClCompile>
+    <ClCompile Include="src\rendering\Shader.cpp">
+      <Filter>Source Files\rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="src\utility\MeshParser_OBJ.cpp">
+      <Filter>Source Files\utility</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sceneObjects\Bounds.cpp">
+      <Filter>Source Files\sceneObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sceneObjects\Camera.cpp">
+      <Filter>Source Files\sceneObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sceneObjects\Mesh.cpp">
+      <Filter>Source Files\sceneObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sceneObjects\SceneObject.cpp">
+      <Filter>Source Files\sceneObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sceneObjects\Transform.cpp">
+      <Filter>Source Files\sceneObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="src\sceneObjects\Vertex.cpp">
+      <Filter>Source Files\sceneObjects</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\framework\Application.h">
+      <Filter>Header Files\framework</Filter>
+    </ClInclude>
+    <ClInclude Include="src\framework\Window.h">
+      <Filter>Header Files\framework</Filter>
+    </ClInclude>
+    <ClInclude Include="src\rendering\Shader.h">
+      <Filter>Header Files\rendering</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utility\MeshParser_OBJ.h">
+      <Filter>Header Files\utility</Filter>
+    </ClInclude>
+    <ClInclude Include="src\utility\TextUtils.h">
+      <Filter>Header Files\utility</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sceneObjects\Vertex.h">
+      <Filter>Source Files\sceneObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sceneObjects\Bounds.h">
+      <Filter>Header Files\sceneObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sceneObjects\Camera.h">
+      <Filter>Header Files\sceneObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sceneObjects\Mesh.h">
+      <Filter>Header Files\sceneObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sceneObjects\SceneObject.h">
+      <Filter>Header Files\sceneObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sceneObjects\Transform.h">
+      <Filter>Header Files\sceneObjects</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Shaders\default.frag">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
+    <None Include="Resources\Shaders\default.vert">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
+    <None Include="Resources\Shaders\solidColor.frag">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
+    <None Include="Resources\Shaders\Lighting\lighting_lib.glsl">
+      <Filter>Resource Files\Shaders</Filter>
+    </None>
+  </ItemGroup>
+</Project>

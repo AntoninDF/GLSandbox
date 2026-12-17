@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="GLSandbox.vcxproj" Id="34285762-9880-4195-833f-92b3e4f5fbb3" />
+</Solution>
