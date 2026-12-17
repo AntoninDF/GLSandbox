@@ -42,9 +42,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Main.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="src\framework\Application.cpp">
       <Filter>Source Files\framework</Filter>
     </ClCompile>
@@ -74,6 +71,12 @@
     </ClCompile>
     <ClCompile Include="src\sceneObjects\Vertex.cpp">
       <Filter>Source Files\sceneObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="src\Main.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\glad.c">
+      <Filter>Resource Files</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -108,6 +111,9 @@
       <Filter>Header Files\sceneObjects</Filter>
     </ClInclude>
     <ClInclude Include="src\sceneObjects\Transform.h">
+      <Filter>Header Files\sceneObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sceneObjects\all.h">
       <Filter>Header Files\sceneObjects</Filter>
     </ClInclude>
   </ItemGroup>

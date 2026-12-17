@@ -1,6 +1,6 @@
 #include "Mesh.h"
 
-Mesh::Mesh(vector<Vertex> vertices, vector<GLuint> indices, Shader shader)
+Mesh::Mesh(vector<Vertex> vertices, vector<GLuint> indices, Shader* shader)
 {
 	Mesh::vertices = vertices;
 	Mesh::triangles = indices;
@@ -8,15 +8,10 @@ Mesh::Mesh(vector<Vertex> vertices, vector<GLuint> indices, Shader shader)
 	setupVAO();
 }
 
+int LoadMesh_OBJ(string path, Mesh* mesh);
 Mesh::Mesh(string path)
 {
-	int extLoc = path.find_last_of('.', 0);
-	int extLen = path.size() - extLoc;
-	if (extLen <= 0)
-	{
-		cout <<
-	}
-	string ext = path.substr(extLoc + 1)
+	LoadMesh_OBJ(path, this);
 }
 
 void Mesh::draw()
@@ -57,12 +52,12 @@ Bounds Mesh::getBounds()
 void Mesh::prepareForDraw()
 {
 	glBindVertexArray(VAO);
-	shader.use();
+	shader->use();
 
-	shader.passUniform("u_MModel", transform.getMatrix());
-	shader.passUniform("u_MPosition", transform.getTranslationMatrix());
-	shader.passUniform("u_MRotation", transform.getRotationMatrix());
-	shader.passUniform("u_MScale", transform.getScaleMatrix());
+	shader->passUniform("u_MModel", transform.getMatrix());
+	shader->passUniform("u_MPosition", transform.getTranslationMatrix());
+	shader->passUniform("u_MRotation", transform.getRotationMatrix());
+	shader->passUniform("u_MScale", transform.getScaleMatrix());
 }
 
 void Mesh::setupVAO()

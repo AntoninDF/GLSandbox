@@ -47,7 +47,7 @@ void Camera::update(GLFWwindow& win)
 void Camera::render(Mesh& mesh)
 {
     mesh.prepareForDraw();
-    GLuint loc = glGetUniformLocation(mesh.shader.program, "u_MProjection");
+    GLuint loc = glGetUniformLocation(mesh.shader->program, "u_MProjection");
     glUniformMatrix4fv(loc, 1, GL_FALSE, &getMatrix()[0][0]);
     mesh.draw();
 }

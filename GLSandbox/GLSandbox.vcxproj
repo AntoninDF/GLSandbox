@@ -154,9 +154,10 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Main.cpp" />
     <ClCompile Include="src\framework\Application.cpp" />
     <ClCompile Include="src\framework\Window.cpp" />
+    <ClCompile Include="src\glad.c" />
+    <ClCompile Include="src\Main.cpp" />
     <ClCompile Include="src\rendering\Shader.cpp" />
     <ClCompile Include="src\sceneObjects\Bounds.cpp" />
     <ClCompile Include="src\sceneObjects\Camera.cpp" />
@@ -174,6 +175,7 @@
     <ClInclude Include="src\sceneObjects\Camera.h" />
     <ClInclude Include="src\sceneObjects\Mesh.h" />
     <ClInclude Include="src\sceneObjects\SceneObject.h" />
+    <ClInclude Include="src\sceneObjects\all.h" />
     <ClInclude Include="src\sceneObjects\Transform.h" />
     <ClInclude Include="src\sceneObjects\Vertex.h" />
     <ClInclude Include="src\utility\MeshParser_OBJ.h" />

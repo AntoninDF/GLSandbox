@@ -7,7 +7,7 @@ Shader::Shader(string v, string f)
 	loadVertFrag(v, f);
 }
 
-Shader *Shader::defaultShader = &Shader("Resources/Shaders/default.vert", "Resources/Shaders/default.frag");
+Shader *Shader::defaultShader = new Shader("Resources/Shaders/default.vert", "Resources/Shaders/default.frag");
 
 void Shader::loadVert(string file)
 {

@@ -1,12 +1,10 @@
 #include <iostream>
-#include <glad/glad.h>
-#include <GLFW/glfw3.h>
 #include <vector>
 
+#include "framework/Application.h"
 #include "rendering/Shader.h"
 #include "sceneObjects/all.h"
-#include "framework/Application.h"
-#include "utility/MeshParser_OBJ.h"
+
 
 using namespace std;
 
@@ -62,21 +60,22 @@ int main()
 
 	Camera cam = Camera();
 	
-	Shader defaultShader("Resources/Shaders/default.vert", "Resources/Shaders/default.frag");
-	Shader solidShader("Resources/Shaders/default.vert", "Resources/Shaders/solidColor.frag");
+	Shader* solidShader = new Shader("Resources/Shaders/default.vert", "Resources/Shaders/solidColor.frag");
 
 	// Load multiple meshes
 	vector<Mesh> meshes;
 	for (string path : {
-		//"Resources/Meshes/SM_Cylinder.obj",
-		//	"Resources/Meshes/SM_Torus.obj",
+		"Resources/Meshes/SM_Cylinder.obj",
+			"Resources/Meshes/SM_Torus.obj",
 			"Resources/Meshes/SM_Teapot.obj",
-			//"Resources/Meshes/SM_Sphere.obj",
-			//"Resources/Meshes/SM_Cone.obj",
-			//"Resources/Meshes/SM_Plane.obj",
-			//"Resources/Meshes/SM_Cube.obj"
+			"Resources/Meshes/SM_Sphere.obj",
+			"Resources/Meshes/SM_Cone.obj",
+			"Resources/Meshes/SM_Plane.obj",
+			"Resources/Meshes/SM_Cube.obj"
 	})
-		meshes.push_back(LoadMesh_OBJ(path));
+	{
+		meshes.push_back(Mesh(path));
+	}
 
 	for (int i = 0; i < meshes.size(); i++)
 	{
@@ -84,7 +83,7 @@ int main()
 
 		mesh.transform.setScale(vec3(0.01f));
 		//mesh.transform.setRotation(vec3(app.getTime() * 0.56f, app.getTime() * 0.37f, app.getTime()));
-		//mesh.transform.setPosition(vec3(0.1 * i, 0, 0));
+		mesh.transform.setPosition(vec3(1.f * i, 0, 0));
 	}
 
 
@@ -98,7 +97,7 @@ int main()
 		{
 			Mesh mesh = meshes[i];
 			
-			mesh.shader = defaultShader;
+			mesh.shader = Shader::defaultShader;
 			mesh.drawMode = RENDER_SOLID;
 			cam.render(mesh);
 			mesh.shader = solidShader;

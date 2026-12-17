@@ -1,7 +1,22 @@
 #include "MeshParser_OBJ.h"
 
-Mesh LoadMesh_OBJ(string path)
+int LoadMesh_OBJ(string path, Mesh* mesh)
 {
+	int extLoc = path.find_last_of('.', 0);
+	int extLen = path.size() - extLoc;
+	if (extLen <= 0)
+	{
+		cout << "Couldn't load mesh at path : " << path << "\" because it has no extension. It was replaced by a single primitive to avoid render crashes.";
+		return -1;
+	}
+	string ext = path.substr(extLoc + 1, extLen);
+	if (!ext._Equal("obj"))
+	{
+		cout << "Couldn't load mesh at path : " << path << "\" because it is not an obj file. It was replaced by a single primitive to avoid render crashes.";
+		return -1;
+	}
+
+
 	bool log = false;
 	vector<vec3> P;
 	vector<vec3> N;
@@ -97,8 +112,8 @@ Mesh LoadMesh_OBJ(string path)
 		}
 	}
 
-	Mesh out(verts, triangles, Shader::getNewDefaultShader());
-	return out;
+	*mesh = Mesh(verts, triangles, Shader::defaultShader);
+	return 0;
 }
 
 string getIdentifier(string line)

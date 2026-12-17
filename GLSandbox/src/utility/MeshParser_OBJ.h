@@ -1,13 +1,11 @@
 #pragma once
 #include "TextUtils.h"
-#include "Shader.h"
-#include <string>
-#include <vector>
+#include "../sceneObjects/Mesh.h"
+
 #include <sstream>
 #include <iostream>
-#include "Mesh.h"
 
-Mesh LoadMesh_OBJ(string path);
+int LoadMesh_OBJ(string path, Mesh* mesh);
 
 string getIdentifier(string line);
 
