@@ -18,7 +18,7 @@ public:
 	void draw();
 	void clear();
 	Bounds getBounds();
-	Shader* shader = Shader::defaultShader;
+	Shader* shader = Shader::getDefault();
 	int drawMode = RENDER_SOLID;
 	void prepareForDraw();
 

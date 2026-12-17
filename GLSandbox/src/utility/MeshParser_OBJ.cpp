@@ -2,17 +2,18 @@
 
 int LoadMesh_OBJ(string path, Mesh* mesh)
 {
-	int extLoc = path.find_last_of('.', 0);
+	int extLoc = path.find_last_of('.', path.size());
 	int extLen = path.size() - extLoc;
 	if (extLen <= 0)
 	{
-		cout << "Couldn't load mesh at path : " << path << "\" because it has no extension. It was replaced by a single primitive to avoid render crashes.";
+		cout << "Couldn't load mesh at path : " << path << "\" because it has no extension. It was replaced by a single primitive to avoid render crashes." << endl;
 		return -1;
 	}
 	string ext = path.substr(extLoc + 1, extLen);
+	cout << "Extension for path '" << path << "' is " << ext << endl;
 	if (!ext._Equal("obj"))
 	{
-		cout << "Couldn't load mesh at path : " << path << "\" because it is not an obj file. It was replaced by a single primitive to avoid render crashes.";
+		cout << "Couldn't load mesh at path : " << path << "\" because it is not an obj file. It was replaced by a single primitive to avoid render crashes." << endl;
 		return -1;
 	}
 
@@ -112,7 +113,7 @@ int LoadMesh_OBJ(string path, Mesh* mesh)
 		}
 	}
 
-	*mesh = Mesh(verts, triangles, Shader::defaultShader);
+	*mesh = Mesh(verts, triangles, Shader::getDefault());
 	return 0;
 }
 

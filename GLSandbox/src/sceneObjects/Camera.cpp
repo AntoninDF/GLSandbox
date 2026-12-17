@@ -2,7 +2,7 @@
 
 Camera::Camera()
 {
-    transform.scale = vec3(3.f, 3.f, 5.f);
+    transform.scale = vec3(3.f, 3.f, 1000.f);
 }
 
 mat4 Camera::getMatrix()

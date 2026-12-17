@@ -7,9 +7,13 @@ Shader::Shader(string v, string f)
 	loadVertFrag(v, f);
 }
 
-Shader *Shader::defaultShader = new Shader("Resources/Shaders/default.vert", "Resources/Shaders/default.frag");
+Shader* Shader::getDefault()
+{
+	static Shader shader("Resources/Shaders/default.vert", "Resources/Shaders/default.frag");
+	return &shader;
+}
 
-void Shader::loadVert(string file)
+void Shader::loadVert(string& file)
 {
 	string source = loadShaderSource(file);
 	const char* pSource = source.c_str();
@@ -19,7 +23,7 @@ void Shader::loadVert(string file)
 	glCompileShader(vert);
 }
 
-void Shader::loadFrag(string file)
+void Shader::loadFrag(string& file)
 {
 	string source = loadShaderSource(file);
 	const char* pSource = source.c_str();
@@ -49,7 +53,7 @@ void Shader::compile()
 		cout << "Shader program " << program << " compiled successfully." << endl;
 }
 
-void Shader::loadVertFrag(string v, string f)
+void Shader::loadVertFrag(string& v, string& f)
 {
 	loadVert(v);
 	loadFrag(f);
@@ -68,7 +72,7 @@ void Shader::clear()
 	glDeleteProgram(program);
 }
 
-void Shader::passUniform(const char* name, vector<float> value)
+void Shader::passUniform(const char* name, const vector<float> value)
 {
 	GLuint loc = glGetUniformLocation(program, name);
 	switch (value.size())

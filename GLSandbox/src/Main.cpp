@@ -97,7 +97,7 @@ int main()
 		{
 			Mesh mesh = meshes[i];
 			
-			mesh.shader = Shader::defaultShader;
+			mesh.shader = Shader::getDefault();
 			mesh.drawMode = RENDER_SOLID;
 			cam.render(mesh);
 			mesh.shader = solidShader;
