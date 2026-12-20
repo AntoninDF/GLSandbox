@@ -14,10 +14,10 @@ public:
 	mat4 getMatrix();
 	void update(GLFWwindow& win);
 	void render(Mesh &mesh);
+	int projectionMode = ORTHOGRAPHIC_PROJECTION;
 
 private:
 	void processInputs(GLFWwindow& win);
-	int projectionMode = ORTHOGRAPHIC_PROJECTION;
 	float near = 0.1f;
 	float far = 1000;
 

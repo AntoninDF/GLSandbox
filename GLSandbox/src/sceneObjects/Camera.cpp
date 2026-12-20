@@ -34,7 +34,8 @@ mat4 Camera::getMatrix()
     }
     if (projectionMode == PERSPECTIVE_PROJECTION)
     {
-        // Not implemented
+        float n = near, f = far;
+        return glm::perspective(60.f, 1.f, n, f) * transform.getTranslationMatrix() * transform.getRotationMatrix();
     }
     return mat4(1.f);
 }

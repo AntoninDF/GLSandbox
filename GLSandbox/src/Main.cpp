@@ -59,6 +59,7 @@ int main()
 	Application app;
 
 	Camera cam = Camera();
+	cam.projectionMode = PERSPECTIVE_PROJECTION;
 	
 	Shader* solidShader = new Shader("Resources/Shaders/default.vert", "Resources/Shaders/solidColor.frag");
 
