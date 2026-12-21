@@ -14,10 +14,10 @@ public :
 	void addPosition(vec3 value);
 	void addRotation(vec3 eulerAngles);
 	void addScale(vec3 value);
-	mat4 getMatrix();
-	mat4 getTranslationMatrix();
-	mat4 getRotationMatrix();
-	mat4 getScaleMatrix();
+	mat4 getMatrix(bool inheritFromParents = true);
+	mat4 getTranslationMatrix(bool inheritFromParents = true);
+	mat4 getRotationMatrix(bool inheritFromParents = true);
+	mat4 getScaleMatrix(bool inheritFromParents = true);
 	vec3 getForwardVector();
 	vec3 getRightVector();
 	vec3 getUpVector();
@@ -25,5 +25,8 @@ public :
 	vec3 position = vec3(0.f);
 	quat rotation = quat(1.f, 0.f, 0.f, 0.f);
 	vec3 scale = vec3(1.f, 1.f, 1.f);
+
+
+	Transform* parent = nullptr;
 };
 

@@ -8,23 +8,28 @@
 class Controller : public SceneObject
 {
 public:
-	Controller(Transform* target);
 	void update() override;
 	bool isDirty = false;
-	Transform* targetTransform = nullptr;
 
 	float movementSpeed = 1.2f;
 	float rotationSpeed = 1.f;
 	float speedSmoothing = 0.2f;
+
+	bool enableMovement = true;
+	bool enableRotation_keyPad = false;
+	bool enableRotation_mouse = true;
+
 private:
 	void processInputs();		
 	void updateSpeedMultiplier();
 	float getSpeedMultiplier();
 
+	// Mouse rotation
 	vec2 beginDragPos = vec2(0.f);
 	quat beginDragRot = quat();
 	bool mouseHeld = false;
 
+	// Tweening
 	float tweenSpeedMultiplier = 1.f;
 	float sprintSpeedMultiplier = 1.f;
 	vec3 velocity = vec3(0.f);

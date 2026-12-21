@@ -5,5 +5,6 @@ class SceneObject
 public :
 	virtual void update();
 	Transform transform;
+
 };
 

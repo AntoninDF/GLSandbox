@@ -2,22 +2,12 @@
 #include "../framework/Inputs.h"
 #include "../framework/Application.h"
 
-Controller::Controller(Transform* target)
-{
-    targetTransform = target;
-}
 
 void Controller::update()
 {
     printf("Updating controller");
     processInputs();
     updateSpeedMultiplier();
-    if (targetTransform)
-    {
-        targetTransform->setPosition(transform.position);
-        targetTransform->setRotation(transform.rotation);
-        targetTransform->setScale(transform.scale);
-    }
     isDirty = false;
 }
 
@@ -33,54 +23,63 @@ void Controller::processInputs()
         tweenSpeedMultiplier = glm::max(0.5f, tweenSpeedMultiplier);
     }
 
-    float rs = rotationSpeed * tweenSpeedMultiplier * Application::getDeltaTime();
-    if (Inputs::isPressed(PAD_UP))
-        transform.addRotation(vec3(-rs, 0., 0.));
-    if (Inputs::isPressed(PAD_DOWN))
-        transform.addRotation(vec3(rs, 0., 0.));
-    if (Inputs::isPressed(PAD_LEFT))
-        transform.addRotation(vec3(0., -rs, 0.));
-    if (Inputs::isPressed(PAD_RIGHT))
-        transform.addRotation(vec3(0., rs, 0.));
-
-    // Map the cursor position to the current rotation
-    if (Inputs::isPressed(MOUSE_LEFT))
+    if (enableRotation_keyPad)
     {
-        if (!mouseHeld)
+        float rs = rotationSpeed * tweenSpeedMultiplier * Application::getDeltaTime();
+        if (Inputs::isPressed(PAD_UP))
+            transform.addRotation(vec3(-rs, 0., 0.));
+        if (Inputs::isPressed(PAD_DOWN))
+            transform.addRotation(vec3(rs, 0., 0.));
+        if (Inputs::isPressed(PAD_LEFT))
+            transform.addRotation(vec3(0., -rs, 0.));
+        if (Inputs::isPressed(PAD_RIGHT))
+            transform.addRotation(vec3(0., rs, 0.));
+    }
+
+    if (enableRotation_mouse)
+    {
+        // Map the cursor position to the current rotation
+        if (Inputs::isPressed(MOUSE_LEFT))
         {
-            mouseHeld = true;
-            beginDragPos = Inputs::mousePos();
-            beginDragRot = transform.rotation;
+            if (!mouseHeld)
+            {
+                mouseHeld = true;
+                beginDragPos = Inputs::mousePos();
+                beginDragRot = transform.rotation;
+            }
+            double w = 200.f, h = 200.f;
+            auto mousePosition = Inputs::mousePos();
+            auto offset = mousePosition - beginDragPos;
+            quat rotWorld = quat(vec3(0.f, offset.x / w, 0.f));
+            quat rotLocal = quat(vec3(offset.y / h, 0.f, 0.f));
+            transform.setRotation(rotLocal * beginDragRot * rotWorld);
         }
-        double w = 200.f, h = 200.f;
-        auto mousePosition = Inputs::mousePos();
-        auto offset = mousePosition - beginDragPos;
-        quat rotWorld = quat(vec3(0.f, offset.x / w, 0.f));
-        quat rotLocal = quat(vec3(offset.y / h, 0.f, 0.f));
-        transform.setRotation(rotLocal * beginDragRot * rotWorld);
+        else
+        {
+            mouseHeld = false;
+        }
     }
-    else
+
+    if (enableMovement)
     {
-        mouseHeld = false;
+        float ms = movementSpeed * getSpeedMultiplier() * Application::getDeltaTime();
+        if (Inputs::isPressed(CHAR_UP)) // Z
+            velocity += transform.getForwardVector() * ms;
+        if (Inputs::isPressed(CHAR_DOWN)) // S
+            velocity += transform.getForwardVector() * -ms;
+        if (Inputs::isPressed(CHAR_LEFT))
+            velocity += transform.getRightVector() * -ms;
+        if (Inputs::isPressed(CHAR_RIGHT))
+            velocity += transform.getRightVector() * ms;
+        if (Inputs::isPressed(CHAR_BOTTOM))
+            velocity += transform.getUpVector() * -ms;
+        if (Inputs::isPressed(CHAR_TOP))
+            velocity += transform.getUpVector() * ms;
+
+        sprintSpeedMultiplier = Inputs::isPressed(LSHIFT) ? 2.25f : 1.0f;
+
+        transform.addPosition(velocity * tweenSpeedMultiplier);
     }
-
-    float ms = movementSpeed * getSpeedMultiplier() * Application::getDeltaTime();
-    if (Inputs::isPressed(CHAR_UP)) // Z
-        velocity += transform.getForwardVector() * ms;
-    if (Inputs::isPressed(CHAR_DOWN)) // S
-        velocity += transform.getForwardVector() * -ms;
-    if (Inputs::isPressed(CHAR_LEFT))
-        velocity += transform.getRightVector() * -ms;
-    if (Inputs::isPressed(CHAR_RIGHT))
-        velocity += transform.getRightVector() * ms;
-    if (Inputs::isPressed(CHAR_BOTTOM))
-        velocity += transform.getUpVector() * -ms;
-    if (Inputs::isPressed(CHAR_TOP))
-        velocity += transform.getUpVector() * ms;
-
-    sprintSpeedMultiplier = Inputs::isPressed(LSHIFT) ? 2.25f : 1.0f;
-
-    transform.addPosition(velocity * tweenSpeedMultiplier);
 
 }
 

@@ -65,12 +65,14 @@ int main()
 	Scene currentScene = Scene();
 	app.currentScene = &currentScene;
 
-	Camera cam = Camera();
-	cam.projectionMode = PERSPECTIVE_PROJECTION;
-	currentScene.addObject(&cam);
-	Controller cameraController = Controller(&cam.transform);
+	Controller cameraController = Controller();
 	cameraController.transform.addPosition(vec3(0.0f, 0.0f, -2.0f));
 	currentScene.addObject(&cameraController);
+
+	Camera cam = Camera();
+	cam.setProjectionMode(PERSPECTIVE_PROJECTION);
+	cam.transform.parent = &cameraController.transform;
+	currentScene.addObject(&cam);
 	
 	Shader* solidShader = new Shader("Resources/Shaders/default.vert", "Resources/Shaders/solidColor.frag");
 
@@ -131,6 +133,7 @@ int main()
 		//cout << "   Cam pos : " << cam.transform.position.x << " " << cam.transform.position.y << " " << cam.transform.position.z << endl;
 		//cout << "   Cam rot : " << cam.transform.getForwardVector().x << " " << cam.transform.getForwardVector().y << " " << cam.transform.getForwardVector().z << endl << endl;
 		app.update();
+		
 	}
 	for (int i = 0; i < meshes.size(); i++)
 		meshes[i].clear();
