@@ -5,7 +5,7 @@ Camera::Camera()
     transform.scale = vec3(3.f, 3.f, 1000.f);
 }
 
-mat4 Camera::getMatrix()
+mat4 Camera::getProjectionMatrix()
 {
     if (projectionMode == ORTHOGRAPHIC_PROJECTION)
     {
@@ -30,56 +30,27 @@ mat4 Camera::getMatrix()
             0, 0, 1, -(f + n)/2,
             0, 0, 0, 1
         );
-        return glm::ortho(l, r, b, t) * transform.getRotationMatrix();
+        return glm::ortho(l, r, b, t) * getViewMatrix();
     }
     if (projectionMode == PERSPECTIVE_PROJECTION)
     {
         float n = near, f = far;
-        return glm::perspective(60.f, 1.f, n, f) * transform.getTranslationMatrix() * transform.getRotationMatrix();
+        return glm::perspective(2.f, 1.f, n, f) * getViewMatrix();
     }
     return mat4(1.f);
 }
 
-void Camera::update(GLFWwindow& win)
+mat4 Camera::getViewMatrix()
 {
-    processInputs(win);
+    return transform.getRotationMatrix() * transform.getTranslationMatrix();
 }
+
+
 
 void Camera::render(Mesh& mesh)
 {
     mesh.prepareForDraw();
     GLuint loc = glGetUniformLocation(mesh.shader->program, "u_MProjection");
-    glUniformMatrix4fv(loc, 1, GL_FALSE, &getMatrix()[0][0]);
+    glUniformMatrix4fv(loc, 1, GL_FALSE, &getProjectionMatrix()[0][0]);
     mesh.draw();
-}
-
-void Camera::processInputs(GLFWwindow& win)
-{
-    float rotationSpeed = 0.02f;
-    if (glfwGetKey(&win, GLFW_KEY_UP) == GLFW_PRESS)
-        transform.addRotation(vec3(rotationSpeed, 0., 0.));
-    if (glfwGetKey(&win, GLFW_KEY_DOWN) == GLFW_PRESS)
-        transform.addRotation(vec3(-rotationSpeed, 0., 0.));
-    if (glfwGetKey(&win, GLFW_KEY_LEFT) == GLFW_PRESS)
-        transform.addRotation(vec3(0., rotationSpeed, 0.));
-    if (glfwGetKey(&win, GLFW_KEY_RIGHT) == GLFW_PRESS)
-        transform.addRotation(vec3(0., -rotationSpeed, 0.));
-        
-    float movementSpeed = 0.02f;
-    if (glfwGetKey(&win, GLFW_KEY_D) == GLFW_PRESS) // D
-        transform.addPosition(vec3(movementSpeed, 0., 0.));
-    if (glfwGetKey(&win, GLFW_KEY_A) == GLFW_PRESS) // Q
-        transform.addPosition(vec3(-movementSpeed, 0., 0.));
-    if (glfwGetKey(&win, GLFW_KEY_Q) == GLFW_PRESS) // A
-        transform.addPosition(vec3(0., movementSpeed, 0.));
-    if (glfwGetKey(&win, GLFW_KEY_E) == GLFW_PRESS) // E
-        transform.addPosition(vec3(0., -movementSpeed, 0.));
-
-    float scaleSpeed = 0.02f;
-    if (glfwGetKey(&win, GLFW_KEY_W) == GLFW_PRESS) // Z
-        transform.addScale(vec3(-scaleSpeed, -scaleSpeed, 0.));
-    if (glfwGetKey(&win, GLFW_KEY_S) == GLFW_PRESS) // S
-        transform.addScale(vec3(scaleSpeed, scaleSpeed, 0.));
-
-        
 }

@@ -78,6 +78,15 @@
     <ClCompile Include="src\glad.c">
       <Filter>Resource Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\sceneObjects\Controller.cpp">
+      <Filter>Source Files\sceneObjects</Filter>
+    </ClCompile>
+    <ClCompile Include="src\framework\Inputs.cpp">
+      <Filter>Source Files\framework</Filter>
+    </ClCompile>
+    <ClCompile Include="src\framework\Scene.cpp">
+      <Filter>Source Files\framework</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\framework\Application.h">
@@ -115,6 +124,15 @@
     </ClInclude>
     <ClInclude Include="src\sceneObjects\all.h">
       <Filter>Header Files\sceneObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="src\sceneObjects\Controller.h">
+      <Filter>Header Files\sceneObjects</Filter>
+    </ClInclude>
+    <ClInclude Include="src\framework\Inputs.h">
+      <Filter>Header Files\framework</Filter>
+    </ClInclude>
+    <ClInclude Include="src\framework\Scene.h">
+      <Filter>Header Files\framework</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

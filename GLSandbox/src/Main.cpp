@@ -1,9 +1,13 @@
+#pragma once
 #include <iostream>
 #include <vector>
 
 #include "framework/Application.h"
 #include "rendering/Shader.h"
 #include "sceneObjects/all.h"
+#include "framework/Inputs.h"
+#include "framework/Scene.h"
+#include "sceneObjects/Controller.h"
 
 
 using namespace std;
@@ -57,14 +61,22 @@ void setProjectionMatrix(const float& angleOfView, const float& near, const floa
 int main()
 {
 	Application app;
+	Inputs::win = app.window;
+	Scene currentScene = Scene();
+	app.currentScene = &currentScene;
 
 	Camera cam = Camera();
 	cam.projectionMode = PERSPECTIVE_PROJECTION;
+	currentScene.addObject(&cam);
+	Controller cameraController = Controller(&cam.transform);
+	cameraController.transform.addPosition(vec3(0.0f, 0.0f, -2.0f));
+	currentScene.addObject(&cameraController);
 	
 	Shader* solidShader = new Shader("Resources/Shaders/default.vert", "Resources/Shaders/solidColor.frag");
 
 	// Load multiple meshes
 	vector<Mesh> meshes;
+	meshes.reserve(64);
 	for (string path : {
 		"Resources/Meshes/SM_Cylinder.obj",
 			"Resources/Meshes/SM_Torus.obj",
@@ -76,6 +88,7 @@ int main()
 	})
 	{
 		meshes.push_back(Mesh(path));
+		currentScene.addObject(&meshes.back());
 	}
 
 	for (int i = 0; i < meshes.size(); i++)
@@ -84,15 +97,13 @@ int main()
 
 		mesh.transform.setScale(vec3(0.01f));
 		//mesh.transform.setRotation(vec3(app.getTime() * 0.56f, app.getTime() * 0.37f, app.getTime()));
-		mesh.transform.setPosition(vec3(1.f * i, 0, 0));
+		mesh.transform.setPosition(vec3(1.f * i - (meshes.size() - 1) / 2.0f, 0, 0));
 	}
 
 
 	auto render = [&]()
 	{
 		app.window.fill(0.07f, 0.13f, 0.17f, 0.5f);
-
-		cam.update(*app.window);
 
 		for (int i = 0; i < meshes.size(); i++)
 		{
@@ -111,11 +122,14 @@ int main()
 	};
 	app.setUpdateCallback(render);
 
-	
+
+
+
 	// Main loop
 	while (app.running)
 	{
-		cout << "   " << cam.transform.position.x << " " << cam.transform.position.y << " " << cam.transform.position.z << endl;
+		//cout << "   Cam pos : " << cam.transform.position.x << " " << cam.transform.position.y << " " << cam.transform.position.z << endl;
+		//cout << "   Cam rot : " << cam.transform.getForwardVector().x << " " << cam.transform.getForwardVector().y << " " << cam.transform.getForwardVector().z << endl << endl;
 		app.update();
 	}
 	for (int i = 0; i < meshes.size(); i++)

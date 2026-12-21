@@ -121,6 +121,7 @@
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>.\Libraries\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessToFile>false</PreprocessToFile>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -155,12 +156,15 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\framework\Application.cpp" />
+    <ClCompile Include="src\framework\Inputs.cpp" />
+    <ClCompile Include="src\framework\Scene.cpp" />
     <ClCompile Include="src\framework\Window.cpp" />
     <ClCompile Include="src\glad.c" />
     <ClCompile Include="src\Main.cpp" />
     <ClCompile Include="src\rendering\Shader.cpp" />
     <ClCompile Include="src\sceneObjects\Bounds.cpp" />
     <ClCompile Include="src\sceneObjects\Camera.cpp" />
+    <ClCompile Include="src\sceneObjects\Controller.cpp" />
     <ClCompile Include="src\sceneObjects\Mesh.cpp" />
     <ClCompile Include="src\sceneObjects\SceneObject.cpp" />
     <ClCompile Include="src\sceneObjects\Transform.cpp" />
@@ -169,10 +173,13 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\framework\Application.h" />
+    <ClInclude Include="src\framework\Inputs.h" />
+    <ClInclude Include="src\framework\Scene.h" />
     <ClInclude Include="src\framework\Window.h" />
     <ClInclude Include="src\rendering\Shader.h" />
     <ClInclude Include="src\sceneObjects\Bounds.h" />
     <ClInclude Include="src\sceneObjects\Camera.h" />
+    <ClInclude Include="src\sceneObjects\Controller.h" />
     <ClInclude Include="src\sceneObjects\Mesh.h" />
     <ClInclude Include="src\sceneObjects\SceneObject.h" />
     <ClInclude Include="src\sceneObjects\all.h" />

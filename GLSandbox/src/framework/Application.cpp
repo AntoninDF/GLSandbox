@@ -1,5 +1,6 @@
 #include "Application.h"
 
+double Application::lastFrameTime = 0.0;
 Application::Application() :
 	window(800, 800, "My GL application")
 {
@@ -31,11 +32,14 @@ void Application::update()
 
 	window.refresh();
 
+	if (currentScene)
+		currentScene->update();
+
+	lastFrameTime = getTime();
 	if (updateCallback)
 		updateCallback();
 	
 	window.swapBuffers();
-
 }
 
 void Application::setUpdateCallback(std::function<void()> callback)
@@ -46,6 +50,11 @@ void Application::setUpdateCallback(std::function<void()> callback)
 double Application::getTime()
 {
 	return glfwGetTime();
+}
+
+double Application::getDeltaTime()
+{
+	return getTime() - lastFrameTime;
 }
 
 void Application::processInputs()
